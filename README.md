@@ -107,26 +107,26 @@ GitHub Pages 只能托管静态文件，不能运行 Node 后端。静态版保�
 
 ### 地址
 
-如果仓库名是 `vradar`，地址通常是：
+当前公开地址（已部署）：
 
 ```text
-https://<你的 GitHub 用户名>.github.io/vradar/
+https://misaka6-5.github.io/vradar/
 ```
 
-如果仓库名是 `<用户名>.github.io`，地址是根路径 `https://<用户名>.github.io/`。前端资源已改为相对路径，两种仓库名都可以。
+如果换成其他仓库，地址通常是 `https://<你的 GitHub 用户名>.github.io/vradar/`；如果仓库名是 `<用户名>.github.io`，地址是根路径 `https://<用户名>.github.io/`。前端资源已改为相对路径，两种仓库名都可以。
 
 ### 启用步骤
 
 1. 把本仓库推到 GitHub 的 `main` 分支；
 2. 打开仓库 **Settings → Pages**，把 **Build and deployment → Source** 设为 **GitHub Actions**；
-3. 在 **Settings → Secrets and variables → Actions → Variables** 新建 `VRADAR_CONTACT_EMAIL`，填公开联系邮箱（隐私页/条款页使用；不填会显示“部署者尚未配置联系邮箱”）；
-4. 打开 **Actions → Deploy VRadar to GitHub Pages**，手动点一次 **Run workflow**（或等 push 自动触发）；
+3. 在 **Settings → Secrets and variables → Actions → Variables** 新建 `VRADAR_CONTACT_EMAIL`，填公开联系邮箱（隐私页/条款页使用；不填时，GitHub Pages 静态版默认显示本仓库的 **GitHub Issues** 链接）；
+4. 打开 **Actions → Deploy VRadar to GitHub Pages**，手动点一次 **Run workflow**（会先抓取新快照，再构建并发布；push 到 `main` 自动触发时只构建发布，不重新抓取）；
 5. 状态变绿后打开 `https://<用户名>.github.io/<仓库名>/`。
 
 ### 更新方式
 
 - `.github/workflows/pages.yml` 每 2 小时定时运行 `node scripts/refresh.mjs`，成功后重新构建并发布；
-- 也可以在 Actions 里手动运行；push 到 `main` 也会触发一次；
+- 也可以在 Actions 里手动运行（手动运行会抓取新快照）；push 到 `main` 会触发构建发布，但跳过抓取、直接使用仓库里的 `data/snapshot.json`，以便快速上线；
 - 如果当次抓取 B站/抖音失败，workflow 会继续用 `data/snapshot.json` 里上一次成功快照构建，避免整个站点停更；**不会把失败快照写成空数据**；
 - 页面会显示快照生成时间，并在“我的 → 数据与口径”注明静态版不含 UID 查询。
 
@@ -139,7 +139,7 @@ npx serve dist-pages
 ```
 
 - 构建脚本会把 `index.html`/`sw.js` 切到静态模式，并把快照复制到 `dist-pages/data/snapshot.json`；
-- 联系邮箱通过 `VRADAR_CONTACT_EMAIL` 注入，也可在本地这样验证：
+- 联系邮箱通过 `VRADAR_CONTACT_EMAIL` 注入；未配置时静态版默认使用 `VRADAR_CONTACT_URL`（Actions 中自动指向本仓库 Issues），也可在本地这样验证：
 
 ```powershell
 $env:VRADAR_CONTACT_EMAIL = 'you@example.com'

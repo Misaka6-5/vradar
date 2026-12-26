@@ -76,9 +76,13 @@ async function main() {
   await fs.writeFile(manifestPath, manifest);
 
   const contactEmail = String(process.env.VRADAR_CONTACT_EMAIL || '').trim();
+  const contactUrl = String(
+    process.env.VRADAR_CONTACT_URL ||
+      `https://github.com/${process.env.GITHUB_REPOSITORY || 'Misaka6-5/vradar'}/issues`,
+  ).trim();
   const contact = contactEmail
     ? `<a href="mailto:${escapeHtml(contactEmail)}">${escapeHtml(contactEmail)}</a>`
-    : '部署者尚未配置联系邮箱';
+    : `<a href="${escapeHtml(contactUrl)}">GitHub Issues</a>`;
   for (const name of ['privacy.html', 'terms.html']) {
     const filePath = path.join(OUT_DIR, name);
     let content = await fs.readFile(filePath, 'utf8');
@@ -100,11 +104,12 @@ async function main() {
     snapshotAt: snapshot.meta?.generatedAt || null,
     snapshotLabel: snapshot.meta?.generatedAtLabel || null,
     contactConfigured: Boolean(contactEmail),
+    contactFallback: contactEmail ? 'email' : 'issues',
   }, null, 2)}\n`);
 
   console.log(
     `[pages] 已生成 ${OUT_DIR}，快照 ${snapshot.meta?.generatedAtLabel || '未知'}，` +
-      `切片 ${snapshot.clips.length} 条；联系邮箱${contactEmail ? '已配置' : '未配置'}`,
+      `切片 ${snapshot.clips.length} 条；联系邮箱${contactEmail ? '已配置' : '未配置（使用 GitHub Issues）'}`,
   );
 }
 

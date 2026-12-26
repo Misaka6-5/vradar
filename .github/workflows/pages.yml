@@ -44,6 +44,7 @@ jobs:
         run: node scripts/build-pages.mjs
         env:
           VRADAR_CONTACT_EMAIL: ${{ vars.VRADAR_CONTACT_EMAIL }}
+          VRADAR_CONTACT_URL: https://github.com/${{ github.repository }}/issues
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

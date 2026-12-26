@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+data/*.tmp
+data/snapshot.json.tmp
+.DS_Store
+Thumbs.db
+.chrome-profile/
+.chrome-debug/
+.chrome-debug-*/
+.edge-profile/
+.tmp/
+dist-pages/

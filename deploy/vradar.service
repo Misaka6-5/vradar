@@ -1,0 +1,21 @@
+[Unit]
+Description=VRadar public website
+After=network.target
+
+[Service]
+Type=simple
+User=vradar
+Group=vradar
+WorkingDirectory=/opt/vradar
+EnvironmentFile=/opt/vradar/.env
+ExecStart=/usr/bin/node /opt/vradar/server.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/vradar/data
+
+[Install]
+WantedBy=multi-user.target

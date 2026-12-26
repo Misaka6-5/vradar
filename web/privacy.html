@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080a0f" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <title>隐私政策 · V圈雷达</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 18px 48px; background: #080a0f; color: #e9eef7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.75; }
+    main { max-width: 760px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; color: #d7ff62; font-weight: 800; letter-spacing: .04em; }
+    .brand span { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #d7ff62; border-radius: 50%; }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+    h2 { margin: 28px 0 8px; font-size: 17px; color: #f4f7fc; }
+    p, li { color: #b6c0d0; font-size: 14px; }
+    ul { padding-left: 20px; }
+    a { color: #d7ff62; }
+    .meta { color: #758198; font-size: 12px; margin-bottom: 22px; }
+    .back { display: inline-block; margin-top: 30px; color: #d7ff62; text-decoration: none; }
+    .legal { margin-top: 28px; padding-top: 18px; border-top: 1px solid #1f2937; color: #758198; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><span>V</span> V圈雷达</div>
+    <h1>隐私政策</h1>
+    <p class="meta">更新日期：2026-12-26</p>
+    <p>本页面说明 V圈雷达（以下简称“本工具”）在处理与使用相关的数据时采取的做法。本工具是非官方工具，与哔哩哔哩、vtbs.moe、NGA、百度贴吧没有隶属关系。</p>
+
+    <h2>1. 你在设备本地保存的内容</h2>
+    <p>主题选择、切片收藏和断网时的最近一次快照会保存在你的浏览器或 App 本地（localStorage / Service Worker 缓存）。这些内容不会自动上传到本工具的服务器。清除浏览器数据、清除 App 数据，或使用浏览器隐私模式可以删除本地副本。</p>
+
+    <h2>2. 服务器访问与安全限流</h2>
+    <p>完整版站点为了提供页面、判断请求频率和防止滥用，会处理你的 IP 地址、请求路径、时间、User-Agent 等基础访问信息。反向代理或服务器部署者可能保留短期访问日志；这些信息不用于广告画像，也不出售给第三方。IP 会被用于按分钟限流。GitHub Pages 静态版不运行本工具的 Node 服务器，其访问日志由 GitHub 处理，详见第 9 节。</p>
+
+    <h2>3. UID / BVID 查询</h2>
+    <p>完整版中，当你主动查询主播时，输入的数字 UID 和可选 BVID 会通过服务器转发到 Bilibili 的公开接口，以获取公开资料、直播状态和公开视频弹幕。查询结果会在服务器内存中缓存约 2 分钟，不写入数据库；服务器不提供按用户保存查询历史的界面。输入的 UID/BVID 对 Bilibili 可见，请只查询你有正当理由查看的公开账号。GitHub Pages 静态版不提供该功能。</p>
+
+    <h2>4. 第三方资源</h2>
+    <p>视频封面、头像等图片由 Bilibili 的 CDN 提供；点击原视频、vtbs、NGA、贴吧等链接会把相应平台页面加载到浏览器。第三方平台如何处理访问数据，受其自己的隐私政策约束。本工具不合并或出售这些平台的数据。</p>
+
+    <h2>5. Cookie、统计与广告</h2>
+    <p>本工具不要求注册账号，不使用第三方的统计脚本或广告脚本，也不为了跨站跟踪而设置 Cookie。页面使用本地存储保存主题、收藏和缓存。</p>
+
+    <h2>6. 数据安全与未成年人</h2>
+    <p>本工具限流并尽量最小化数据处理，但不能保证任何互联网服务绝对安全。请不要在输入框中填写密码、手机号、地址等敏感信息。社区资讯可能包含不适合未成年人的内容；未成年人应在监护人指导下使用。</p>
+
+    <h2>7. 你的权利与联系方式</h2>
+    <p>你可以随时清除本地数据，也可以通过下方联系方式提出查询、更正或删除请求。对于涉及第三方平台的内容，请优先联系原平台。</p>
+    <p>联系：<span data-contact>{{CONTACT}}</span></p>
+
+    <h2>8. 政策更新</h2>
+    <p>本政策可能随着功能、部署方式或法律要求变化而更新；更新后会修改本页顶部日期。继续使用即表示你接受更新后的说明。</p>
+
+    <h2>9. 部署方式说明</h2>
+    <p>本站可能部署为 GitHub Pages 静态版，也可能部署为带 Node 后端的完整版。静态版不运行 Node 后端，不提供 UID/BVID 查询；页面和快照由 GitHub Pages 提供，访问日志由 GitHub 按其隐私政策处理。完整版才由本工具服务器处理第 2、3 节所述的访问信息和查询请求。</p>
+
+    <p class="legal">本工具只做公开信息的聚合与选题参考，不构成对第三方内容的确认、推荐或投资建议。</p>
+    <a class="back" href="./">← 返回 V圈雷达</a>
+  </main>
+</body>
+</html>

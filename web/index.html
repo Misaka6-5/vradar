@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080a0f" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="V圈雷达：给虚拟主播运营的情报站。近30天破万切片、VTuber Top100（播放/点赞）、二次元热点、网络热梗、翻唱歌风统计、翻拍潜力、直播工具素材与常发UP主、急上升/急下降/爆款/社区资讯与 UID 查主播。"
+    />
+    <script>
+      (function () {
+        var theme = 'dark';
+        try {
+          theme = localStorage.getItem('vradar:theme') === 'light' ? 'light' : 'dark';
+        } catch (error) {}
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f6fa' : '#080a0f');
+        var statusBar = document.getElementById('apple-status-bar');
+        if (statusBar) statusBar.setAttribute('content', theme === 'light' ? 'default' : 'black-translucent');
+      })();
+    </script>
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta id="apple-status-bar" name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="V圈雷达" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="./icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <title>V圈雷达 · 主播运营情报站</title>
+  </head>
+  <body>
+    <aside class="desktop-aside" aria-hidden="true">
+      <div class="aside-brand">
+        <span class="aside-mark">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="18" stroke="currentColor" stroke-opacity=".22" />
+            <circle cx="24" cy="24" r="11" stroke="currentColor" stroke-opacity=".16" />
+            <path d="M17 13.5 23 34.5" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" />
+            <path d="M31 13.5 25 34.5" stroke="#f5f7fb" stroke-width="4.2" stroke-linecap="round" />
+            <circle cx="34.5" cy="16" r="2.2" fill="#ff6fb7" />
+          </svg>
+        </span>
+        <span>V圈雷达</span>
+      </div>
+      <div class="aside-copy">
+        <span class="aside-kicker">FOR VTUBER OPS</span>
+        <h1>把 V 圈<br /><em>变成情报。</em></h1>
+        <p>每天 3 分钟，看清切片、Top100、二次元、热梗、翻唱与歌风、翻拍潜力、工具素材与 V圈风向。</p>
+      </div>
+      <div class="aside-foot">
+        <span class="aside-pulse"></span>
+        BILIBILI · VTBS · NGA · TIEBA
+        <small>UNOFFICIAL OPERATIONS DASHBOARD</small>
+      </div>
+    </aside>
+
+    <div id="app" class="app-shell">
+      <div class="boot" id="boot">
+        <div class="boot-mark">
+          <svg viewBox="0 0 88 88" fill="none" aria-hidden="true">
+            <circle cx="44" cy="44" r="37" stroke="currentColor" stroke-opacity=".18" />
+            <circle cx="44" cy="44" r="27" stroke="currentColor" stroke-opacity=".12" />
+            <path d="M30 27 43 63" stroke="#d7ff62" stroke-width="8" stroke-linecap="round" />
+            <path d="M58 27 45 63" stroke="#f5f7fb" stroke-width="8" stroke-linecap="round" />
+            <circle cx="63" cy="28" r="4" fill="#ff6fb7" />
+          </svg>
+          <span class="boot-sweep"></span>
+        </div>
+        <div class="boot-brand">V圈雷达</div>
+        <div class="boot-line">正在扫描 V 圈信号<span class="boot-dots">···</span></div>
+      </div>
+    </div>
+
+    <div class="sheet-root" id="sheet-root" hidden>
+      <div class="sheet-backdrop" data-action="close-sheet" aria-hidden="true"></div>
+      <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <button class="sheet-close" type="button" data-action="close-sheet" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
+        <div class="sheet-content" id="sheet-content"></div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <noscript>
+      <div class="noscript">V圈雷达需要开启 JavaScript 才能查看情报快照。</div>
+    </noscript>
+
+    <script>window.VRADAR_STATIC = false;</script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

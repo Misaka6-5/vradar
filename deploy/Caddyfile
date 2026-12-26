@@ -1,0 +1,7 @@
+{$DOMAIN} {
+    encode zstd gzip
+    reverse_proxy vradar:5178
+    header {
+        -Server
+    }
+}

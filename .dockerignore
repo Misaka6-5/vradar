@@ -1,0 +1,14 @@
+.git
+.gitignore
+.node_modules
+node_modules
+.tmp
+.chrome-debug
+.chrome-debug-v12
+screenshots
+android
+README.md
+*.log
+.env
+dist-pages
+.github
